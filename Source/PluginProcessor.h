@@ -39,8 +39,7 @@ public:
         b1 = static_cast<float> ((2.0 * A * ((A - 1.0) - (A + 1.0) * cosw0)) / a0);
         b2 = static_cast<float> ((A * ((A + 1.0) - (A - 1.0) * cosw0 - sq)) / a0);
         a1 = static_cast<float> ((-2.0 * ((A - 1.0) + (A + 1.0) * cosw0)) / a0);
-        a2 = static_cast<float> (((A + 1.0) + (A - 1.0) * cosw0 - sq)) / a0);
-    }
+        a2 = static_cast<float> (((A + 1.0) + (A - 1.0) * cosw0 - sq) / a0);    }
 
     void setPeak (double sampleRate, double freq, double q, double gainDb) noexcept
     {
@@ -70,8 +69,7 @@ public:
         b1 = static_cast<float> ((-2.0 * A * ((A - 1.0) + (A + 1.0) * cosw0)) / a0);
         b2 = static_cast<float> ((A * ((A + 1.0) + (A - 1.0) * cosw0 - sq)) / a0);
         a1 = static_cast<float> ((2.0 * ((A - 1.0) - (A + 1.0) * cosw0)) / a0);
-        a2 = static_cast<float> (((A + 1.0) - (A - 1.0) * cosw0 - sq)) / a0);
-    }
+        a2 = static_cast<float> (((A + 1.0) - (A - 1.0) * cosw0 - sq) / a0);    }
 
     inline float process (float x) noexcept
     {
