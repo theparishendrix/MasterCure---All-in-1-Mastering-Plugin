@@ -1,8 +1,9 @@
-# MasterCure — All-in-One Problem-Solving Mastering VST3
+# MasterCure v2.0 — All-in-One Problem-Solving Mastering VST3
 
 MasterCure is a cross-platform **VST3** (and AU on macOS) mastering plugin built with **JUCE 9.0.6**.
+Automated GitHub Actions builds are included for **Windows**, **macOS (Apple Silicon + Intel Universal)**, **Ubuntu Linux**, and **Kali Linux**.
 
-## Included Presets (Named by the Mix Problem They Fix)
+## General Mastering Cures (8 Presets)
 1. **Mud Buster** *(De-Box & Tighten)* — Carves out 280 Hz low-mid buildup and tightens sub-rumble.
 2. **Mix Glue** *(Console Cohesion)* — Locks separate instruments together with warm bus compression and tape saturation.
 3. **Streaming Armor** *(Safe -14 LUFS)* — Prevents Spotify/YouTube/Apple Music loudness penalties and codec clipping (-1.0 dB ceiling).
@@ -12,31 +13,15 @@ MasterCure is a cross-platform **VST3** (and AU on macOS) mastering plugin built
 7. **Sub & Club Slam** *(Heavy Low-End Punch)* — Adds focused 90 Hz weight with mono-safe sub bass and club headroom.
 8. **Voice & Podcast Polish** *(Broadcast Clarity)* — Levels uneven dialogue, removes rumble, and boosts speech clarity.
 
----
+## Rock & Metal Cures (4 New Presets)
+9. **Guitar Wall Unclog** *(Rock & Metal Clarity)* — Clears 280 Hz guitar congestion and brings out snare/vocal cut and pick attack.
+10. **Modern Metal Crusher** *(Tight Djent & Chug)* — Tightens palm-muted low end and drives aggressive brickwall loudness (-0.2 dB ceiling).
+11. **Arena Rock Punch** *(Big Drums & Grit)* — Adds console glue, harmonic tape grit, and wide stereo guitars.
+12. **Fizz & Cymbal Tamer** *(De-Buzz Heavy Mixes)* — Smooths fizzy amp sims and harsh cymbals while keeping riffs heavy.
 
-## Easiest Way to Get Your `.vst3` File (No Compiler / Zero Local Setup)
-
-GitHub's free cloud servers compile the Windows, macOS (Apple Silicon + Intel Universal), and Linux `.vst3` binaries for you automatically:
-
-1. Unzip `MasterCure-VST3-Builder.zip`.
-2. Create a new repository on https://github.com/new (public or private).
-3. Upload the contents of the `MasterCure-VST3` folder into that repo (make sure `.github/workflows/build-vst3.yml` is included).
-4. Open the **Actions** tab in your GitHub repo -> select **Build MasterCure VST3** -> click **Run workflow**.
-5. After ~5 minutes, scroll down to **Artifacts** and download your OS build:
-   - **Windows**: Copy `MasterCure.vst3` into `C:\Program Files\Common Files\VST3\`
-   - **macOS**: Copy `MasterCure.vst3` into `~/Library/Audio/Plug-Ins/VST3/`
-   - **Linux**: Copy `MasterCure.vst3` into `~/.vst3/`
-6. Rescan plugins in Reaper (or Ableton, FL Studio, Logic, Cubase, Studio One) and load **MasterCure**.
-
----
-
-## Building Locally (Optional)
-
-Requires **CMake 3.22+** and Visual Studio 2022 (Windows) or Xcode (macOS):
-
-```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release --target MasterCure_VST3 --parallel
-```
-
-The compiled `MasterCure.vst3` plugin will be generated inside `build/MasterCure_artefacts/Release/VST3/`.
+## v2.0 Quality-of-Life Features
+- **Live Short-Term LUFS Meter** (K-weighted) with streaming & rock/metal loudness target guide.
+- **Peak Hold Readouts** with one-click **RESET** button.
+- **Mono Check** button in the top bar for instant phase-cancellation auditing.
+- **Double-Click Any Knob** to snap back to the current preset's value, plus **RESET PRESET**, **`[MODIFIED]`** indicator, and **`<` / `>`** preset audition arrows.
+- **Zipper-Free Parameter Smoothing** and NaN-safe DSP filtering.
