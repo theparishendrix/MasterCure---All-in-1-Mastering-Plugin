@@ -18,14 +18,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Linux audio/GUI dependencies
+      - name: Install Ubuntu audio/GUI dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            libasound2-dev libfreetype6-dev libfontconfig1-dev \
-            libx11-dev libxinerama-dev libxext-dev libxrandr-dev \
-            libxcursor-dev libxcomposite-dev libglu1-mesa-dev pkg-config
+            build-essential cmake git pkg-config \
+            libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev \
+            libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev libxi-dev \
+            libegl-dev libglu1-mesa-dev mesa-common-dev
 
       - name: Configure CMake (fetches JUCE 9.0.6 automatically)
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -37,5 +40,41 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MasterCure-VST3-${{ matrix.os }}
+          path: build/MasterCure_artefacts/**/VST3
+          if-no-files-found: error
+
+  build-kali:
+    name: Build VST3 (kali-rolling)
+    runs-on: ubuntu-latest
+    container:
+      image: kalilinux/kali-rolling
+
+    steps:
+      - name: Install Kali build toolchain & JUCE dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git tar gzip build-essential cmake pkg-config \
+            libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev \
+            libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev libxi-dev \
+            libegl-dev libglu1-mesa-dev mesa-common-dev
+          update-ca-certificates
+          git config --global --add safe.directory '*'
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (fetches JUCE 9.0.6 automatically)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile MasterCure VST3
+        run: cmake --build build --config Release --target MasterCure_VST3 --parallel
+
+      - name: Upload compiled MasterCure.vst3 bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MasterCure-VST3-kali-rolling
           path: build/MasterCure_artefacts/**/VST3
           if-no-files-found: error
